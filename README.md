@@ -4,6 +4,10 @@
 
 **Close window** sends the app its normal close request. Apps can still show their own save prompt.
 
+## Screenshoot
+
+![Omarchy close confirmation dialog](docs/ss.png)
+
 ## Install
 
 Run these commands from this directory in an Omarchy terminal. The plugin targets Omarchy 4.6 with Hyprland’s Lua configuration.
