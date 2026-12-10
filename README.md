@@ -10,26 +10,54 @@
 
 ## Install
 
-Run these commands from this directory in an Omarchy terminal. The plugin targets Omarchy 4.6 with Hyprland’s Lua configuration.
+The plugin targets Omarchy 4.6 with Hyprland’s Lua configuration. Run the commands below in an Omarchy terminal.
+
+### 1. Get the repository files
+
+Clone the repository and enter its directory.
+
+```bash
+git clone https://github.com/ragam20/oma-close-confirm-dialog.git
+cd oma-close-confirm-dialog
+```
+
+You can also choose **Code → Download ZIP** on the repository’s GitHub page, extract the archive, and open a terminal in the extracted folder. Run the next step from the folder containing `dialog.close-confirm/` and `hypr/close-confirm.lua`.
+
+### 2. Install and enable the plugin
+
+Validate the plugin first. Continue once validation succeeds.
+
+```bash
+omarchy plugin validate ./dialog.close-confirm
+```
 
 ```bash
 config_dir="$HOME/.config"
-omarchy plugin validate ./dialog.close-confirm
 mkdir -p "$config_dir/omarchy/plugins" "$config_dir/hypr"
 cp -r ./dialog.close-confirm "$config_dir/omarchy/plugins/"
 cp ./hypr/close-confirm.lua "$config_dir/hypr/close-confirm.lua"
 omarchy-shell shell rescanPlugins
 omarchy plugin enable dialog.close-confirm
+```
+
+### 3. Set up Win+W and Win+Q
+
+Back up your Hyprland bindings before editing them.
+
+```bash
+config_dir="$HOME/.config"
 cp -a "$config_dir/hypr/bindings.lua" "$config_dir/hypr/bindings.lua.bak.$(date +%Y%m%d-%H%M%S)"
 ```
 
-Once the plugin is enabled, add this line at the end of your Hyprland `bindings.lua`.
+Add this line once at the end of `~/.config/hypr/bindings.lua` and save the file.
 
 ```lua
 require("hypr.close-confirm")
 ```
 
-Apply the shortcuts and check for configuration errors.
+### 4. Reload Hyprland and check the shortcuts
+
+Reload Hyprland and check for configuration errors.
 
 ```bash
 hyprctl reload
