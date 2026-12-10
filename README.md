@@ -1,6 +1,6 @@
 # Omarchy Close Confirmation Dialog
 
-**Win+W** and **Win+Q** open a fixed-size floating confirmation on the focused monitor. Drag the heading to move it. **Keep open** has initial keyboard focus. Use **Left**, **Right**, or **Tab** to move focus, **Enter** to activate the focused button, or **Esc** to cancel.
+**Win+W** and **Win+Q** open a fixed-size floating confirmation on the focused monitor. The dialog hides Omarchy's titlebar controls and returns to its floating size if a window command maximizes it, makes it fullscreen, or tiles it. Drag the heading to move it. **Keep open** has initial keyboard focus. Use **Left**, **Right**, or **Tab** to move focus, **Enter** to activate the focused button, or **Esc** to cancel.
 
 If you focus a different window and press either shortcut while the dialog is open, the confirmation switches to that window and returns focus to **Keep open**.
 
@@ -12,7 +12,7 @@ If you focus a different window and press either shortcut while the dialog is op
 
 ## Install
 
-The plugin targets Omarchy 4.6 with Hyprland’s Lua configuration. Run the commands below in an Omarchy terminal.
+The plugin targets Omarchy 4.6 with Hyprland 0.57 or later. Run the commands below in an Omarchy terminal.
 
 ### 1. Get the repository files
 
@@ -67,6 +67,16 @@ hyprctl configerrors
 ```
 
 Try both shortcuts on a disposable window. Check that the prompt starts centered, moves when you drag its heading, and keeps its size when you drag a border. Use the arrow keys to focus **Close window**, then press **Esc** to dismiss it. To check switching targets, open the prompt for one disposable window, focus a second window, and press either shortcut again. Confirm that **Keep open** is focused and selecting **Close window** closes only the second window.
+
+## Update the window rules
+
+If you already have the dialog with arrow-key navigation, run these commands from the updated repository to hide its titlebar controls and apply the maximize and tiling protection.
+
+```bash
+cp ./hypr/close-confirm.lua ~/.config/hypr/close-confirm.lua
+hyprctl reload
+hyprctl configerrors
+```
 
 ## Roll back
 
