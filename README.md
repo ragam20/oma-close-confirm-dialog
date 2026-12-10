@@ -8,7 +8,7 @@ If you focus a different window and press either shortcut while the dialog is op
 
 ## Screenshoot
 
-![Omarchy close confirmation dialog](docs/ss.png)
+![Omarchy close confirmation dialog](docs/ss1.png)
 
 ## Install
 
