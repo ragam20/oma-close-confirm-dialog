@@ -15,18 +15,16 @@ Item {
   property bool opened: false
 
   function open(payloadJson: string): void {
-    if (root.opened) return
-
     let address
     try {
       address = JSON.parse(payloadJson)?.address
     } catch (error) {
-      root.dismiss()
+      if (!root.opened) root.dismiss()
       return
     }
 
     if (typeof address !== "string" || !/^0x[0-9a-f]{1,16}$/.test(address)) {
-      root.dismiss()
+      if (!root.opened) root.dismiss()
       return
     }
 
@@ -34,10 +32,12 @@ Item {
       window.address.toLowerCase().replace(/^0x/, "") === address.slice(2))
     const target = toplevel?.wayland
     if (!target || (target.appId === "org.quickshell" && target.title === root.windowTitle)) {
-      root.dismiss()
+      if (!root.opened) root.dismiss()
       return
     }
 
+    // Remap the dialog so Hyprland focuses it again after a repeat summon.
+    root.opened = false
     root.pendingWindow = target
     root.opened = true
     keepButton.forceActiveFocus()
@@ -81,6 +81,7 @@ Item {
     implicitWidth: Math.max(Commons.Style.space(380), actions.implicitWidth + 2 * padding)
     implicitHeight: content.implicitHeight + 2 * padding
     minimumSize: Qt.size(implicitWidth, implicitHeight)
+    maximumSize: minimumSize
     onClosed: if (root.opened) root.dismiss()
 
     FocusScope {
@@ -98,7 +99,7 @@ Item {
         spacing: Commons.Style.space(12)
 
         Text {
-          width: parent.width
+          width: dialog.implicitWidth - 2 * dialog.padding
           text: strings.t("question")
           textFormat: Text.PlainText
           wrapMode: Text.WordWrap
@@ -115,14 +116,20 @@ Item {
         }
 
         Text {
+          id: windowTitleLabel
           width: parent.width
-          visible: text.length > 0
+          height: Math.ceil(titleMetrics.height)
           text: root.pendingWindow ? root.pendingWindow.title.slice(0, 256).replace(/\s+/g, " ").trim() : ""
           textFormat: Text.PlainText
           elide: Text.ElideRight
           color: Commons.Color.foreground
           font.family: Commons.Style.font.family
           font.pixelSize: Commons.Style.font.body
+
+          FontMetrics {
+            id: titleMetrics
+            font: windowTitleLabel.font
+          }
         }
 
         Row {
@@ -136,6 +143,7 @@ Item {
             bordered: true
             focusable: true
             focus: true
+            KeyNavigation.right: closeButton
             KeyNavigation.tab: closeButton
             Accessible.role: Accessible.Button
             Accessible.name: text
@@ -150,6 +158,7 @@ Item {
             focusable: true
             foreground: Commons.Color.urgent
             accent: Commons.Color.urgent
+            KeyNavigation.left: keepButton
             KeyNavigation.tab: keepButton
             Accessible.role: Accessible.Button
             Accessible.name: text

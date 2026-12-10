@@ -1,6 +1,8 @@
 # Omarchy Close Confirmation Dialog
 
-**Win+W** and **Win+Q** open a floating confirmation on the focused monitor. Drag the heading to move it. **Keep open** has initial keyboard focus. Press **Esc** to cancel, **Tab** to switch buttons, or **Enter** to activate the focused button.
+**Win+W** and **Win+Q** open a fixed-size floating confirmation on the focused monitor. Drag the heading to move it. **Keep open** has initial keyboard focus. Use **Left**, **Right**, or **Tab** to move focus, **Enter** to activate the focused button, or **Esc** to cancel.
+
+If you focus a different window and press either shortcut while the dialog is open, the confirmation switches to that window and returns focus to **Keep open**.
 
 **Close window** sends the app its normal close request. Apps can still show their own save prompt.
 
@@ -64,7 +66,7 @@ hyprctl reload
 hyprctl configerrors
 ```
 
-Try both shortcuts on a disposable window. Check that the prompt starts centered, drags by its heading, and can be dismissed with **Keep open** or **Esc**. To verify which window closes, open the prompt on one disposable window, focus a second window, then click **Close window** on the prompt.
+Try both shortcuts on a disposable window. Check that the prompt starts centered, moves when you drag its heading, and keeps its size when you drag a border. Use the arrow keys to focus **Close window**, then press **Esc** to dismiss it. To check switching targets, open the prompt for one disposable window, focus a second window, and press either shortcut again. Confirm that **Keep open** is focused and selecting **Close window** closes only the second window.
 
 ## Roll back
 
