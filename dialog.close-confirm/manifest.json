@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "dialog.close-confirm",
+  "name": "Close Confirmation",
+  "version": "1.0.0",
+  "author": "dialog",
+  "description": "Confirm before closing a window with an Omarchy shortcut",
+  "kinds": ["panel"],
+  "entryPoints": {
+    "panel": "Panel.qml"
+  }
+}
